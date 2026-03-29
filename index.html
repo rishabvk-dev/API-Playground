@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Playground</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">API<br><strong>Playground</strong></span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="theme-icon">◐</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">REQUEST</div>
+
+      <div class="field-group">
+        <label class="field-label">Method</label>
+        <div class="method-selector">
+          <button class="method-btn active" data-method="GET">GET</button>
+          <button class="method-btn" data-method="POST">POST</button>
+          <button class="method-btn" data-method="PUT">PUT</button>
+          <button class="method-btn" data-method="DELETE">DELETE</button>
+          <button class="method-btn" data-method="PATCH">PATCH</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Endpoint URL</label>
+        <div class="url-input-wrap">
+          <input
+            type="text"
+            id="urlInput"
+            class="url-input"
+            placeholder="https://api.example.com/data"
+            value="https://jsonplaceholder.typicode.com/posts/1"
+          />
+          <div class="url-method-badge" id="urlMethodBadge">GET</div>
+        </div>
+      </div>
+
+      <div class="field-group" id="headersGroup">
+        <label class="field-label">Headers <span class="optional-badge">optional</span></label>
+        <textarea
+          id="headersInput"
+          class="code-textarea"
+          rows="4"
+          placeholder='{"Content-Type": "application/json"}'
+        ></textarea>
+      </div>
+
+      <div class="field-group" id="bodyGroup" style="display:none;">
+        <label class="field-label">Request Body</label>
+        <textarea
+          id="bodyInput"
+          class="code-textarea"
+          rows="6"
+          placeholder='{"key": "value"}'
+        ></textarea>
+      </div>
+
+      <button class="send-btn" id="sendBtn">
+        <span class="send-icon">▶</span>
+        <span>Send Request</span>
+      </button>
+
+      <div class="quick-examples">
+        <div class="section-label" style="margin-top:1.5rem;">QUICK EXAMPLES</div>
+        <button class="example-btn" data-url="https://jsonplaceholder.typicode.com/posts" data-method="GET">
+          <span class="ex-method get">GET</span> /posts
+        </button>
+        <button class="example-btn" data-url="https://jsonplaceholder.typicode.com/users/1" data-method="GET">
+          <span class="ex-method get">GET</span> /users/1
+        </button>
+        <button class="example-btn" data-url="https://jsonplaceholder.typicode.com/posts" data-method="POST" data-body='{"title":"Hello","body":"World","userId":1}'>
+          <span class="ex-method post">POST</span> /posts
+        </button>
+        <button class="example-btn" data-url="https://api.github.com/repos/torvalds/linux" data-method="GET">
+          <span class="ex-method get">GET</span> GitHub API
+        </button>
+      </div>
+    </div>
+
+    <footer class="sidebar-footer">
+      <p>Built by <strong>Rishab Vishwakarma</strong></p>
+      <a href="https://github.com/rishab-vishwakarma" target="_blank" rel="noopener" class="github-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+        GitHub
+      </a>
+    </footer>
+  </aside>
+
+  <!-- Main Panel -->
+  <main class="main-panel">
+    <!-- Top bar -->
+    <div class="main-topbar">
+      <div class="topbar-left">
+        <div class="status-indicator" id="statusIndicator">
+          <span class="status-dot idle"></span>
+          <span class="status-text" id="statusText">Ready</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="response-meta" id="responseMeta" style="display:none;">
+          <div class="meta-chip" id="statusCodeChip"></div>
+          <div class="meta-chip neutral" id="timeChip"></div>
+          <div class="meta-chip neutral" id="sizeChip"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Response Area -->
+    <div class="response-area" id="responseArea">
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">◈</div>
+        <h2>No Request Yet</h2>
+        <p>Configure your request in the sidebar<br>and hit <strong>Send Request</strong> to begin.</p>
+        <div class="empty-hints">
+          <div class="hint"><span class="hint-key">GET</span> Retrieve data from an endpoint</div>
+          <div class="hint"><span class="hint-key">POST</span> Send data to create a resource</div>
+          <div class="hint"><span class="hint-key">PUT</span> Update an existing resource</div>
+          <div class="hint"><span class="hint-key">DELETE</span> Remove a resource</div>
+        </div>
+      </div>
+
+      <!-- Loading state -->
+      <div class="loading-state" id="loadingState" style="display:none;">
+        <div class="spinner-wrap">
+          <div class="spinner"></div>
+          <div class="spinner-inner"></div>
+        </div>
+        <p class="loading-text">Sending request<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+      </div>
+
+      <!-- Response content -->
+      <div class="response-content" id="responseContent" style="display:none;">
+        <div class="response-toolbar">
+          <div class="response-tabs">
+            <button class="resp-tab active" data-tab="json">Response</button>
+            <button class="resp-tab" data-tab="headers">Headers</button>
+          </div>
+          <div class="response-actions">
+            <button class="action-btn" id="copyBtn" title="Copy response">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copy
+            </button>
+            <button class="action-btn" id="expandBtn" title="Expand all">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              Expand All
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-content active" id="tab-json">
+          <pre class="json-viewer" id="jsonViewer"></pre>
+        </div>
+        <div class="tab-content" id="tab-headers">
+          <div class="headers-table" id="headersTable"></div>
+        </div>
+      </div>
+
+      <!-- Error state -->
+      <div class="error-state" id="errorState" style="display:none;">
+        <div class="error-icon">⚠</div>
+        <h2 id="errorTitle">Request Failed</h2>
+        <p id="errorMessage"></p>
+        <button class="retry-btn" id="retryBtn">↺ Retry</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
